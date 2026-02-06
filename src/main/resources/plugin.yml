@@ -1,0 +1,16 @@
+name: JLLogger
+version: "1.26.02.06.1"
+main: lets.dev.riri.jLLogger.JLLogger
+api-version: "1.21"
+prefix: "[JLLogger]"
+authors: [RiRi.Inc]
+description: A plugin to log player join/leave events.
+commands:
+  jl:
+    description: Main command for JLLogger.
+    usage: /jl <show|player>
+    permission: jllogger.use
+permissions:
+  jllogger.use:
+    description: Allows use of JLLogger commands.
+    default: op
