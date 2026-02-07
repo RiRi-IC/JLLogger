@@ -37,7 +37,8 @@ class JLCommand(private val plugin: JLLogger) : CommandExecutor, TabCompleter {
                 logs.forEach { log ->
                     val actionKey = if (log.action == "JOIN") "join" else "leave"
                     val actionText = plugin.configManager.getMessage(actionKey)
-                    sender.sendMessage(plugin.configManager.getMessage("history-format", log.timestamp, log.playerName, actionText))
+                    val formattedTime = plugin.configManager.formatTimestamp(log.timestamp)
+                    sender.sendMessage(plugin.configManager.getMessage("history-format", formattedTime, log.playerName, actionText))
                 }
             }
             "player" -> {
@@ -55,7 +56,8 @@ class JLCommand(private val plugin: JLLogger) : CommandExecutor, TabCompleter {
                 }
 
                 sender.sendMessage(plugin.configManager.getMessage("stats-header", targetName))
-                sender.sendMessage(plugin.configManager.getMessage("stats-last-login", stats.lastLogin))
+                val formattedLastLogin = plugin.configManager.formatTimestamp(stats.lastLogin)
+                sender.sendMessage(plugin.configManager.getMessage("stats-last-login", formattedLastLogin))
                 sender.sendMessage(plugin.configManager.getMessage("stats-duration", plugin.configManager.getDurationString(stats.totalDuration)))
             }
             "reload" -> {

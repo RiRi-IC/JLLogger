@@ -1,3 +1,7 @@
 # JLLogger Configuration
 # Language: ja (Japanese), en (English)
 language: ja
+
+# Timezone (e.g., Asia/Tokyo, UTC, System)
+timezone: Asia/Tokyo
+# for example: timezone: UTC
