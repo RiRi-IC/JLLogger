@@ -32,15 +32,15 @@ class ConfigManager(private val plugin: JavaPlugin) {
         }
         messages = YamlConfiguration.loadConfiguration(messageFile)
 
-        val tzStr = config.getString("timezone", "Asia/Tokyo") ?: "Asia/Tokyo"
+        val tzStr = config.getString("timezone", "System") ?: "System"
         zoneId = if (tzStr.equals("System", ignoreCase = true)) {
             ZoneId.systemDefault()
         } else {
             try {
                 ZoneId.of(tzStr)
             } catch (e: Exception) {
-                plugin.logger.warning("Invalid timezone '$tzStr', defaulting to Asia/Tokyo")
-                ZoneId.of("Asia/Tokyo")
+                plugin.logger.warning("Invalid timezone '$tzStr', defaulting to system timezone")
+                ZoneId.systemDefault()
             }
         }
     }

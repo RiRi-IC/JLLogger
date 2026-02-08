@@ -3,5 +3,6 @@
 language: ja
 
 # Timezone (e.g., Asia/Tokyo, UTC, System)
-timezone: Asia/Tokyo
+timezone: System
 # for example: timezone: UTC
+config-version: 1 # Don't edit this line
